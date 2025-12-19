@@ -1,18 +1,13 @@
 
 {
-    "name":"AutoMuteSkip",
-    "description":"A simple and unique way to skip YouTube ads.",
-    "version":"1.0",
-    "manifest_version":3,
-    "content_scripts":[
+    "name": "YtAds",
+    "description": "Mute and scroll down during Youtube Ads",
+    "version": "2.0",
+    "manifest_version": 3,
+    "content_scripts": [
         {
-            "matches":["<all_urls>"],
-            "js":["removeAds.js"]
+            "matches": ["<all_urls>"],
+            "js": ["script.js"]
         }
-    ],
-    "permissions": [
-        "debugger",
-        "tabs"
     ]
-    
 }
