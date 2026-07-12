@@ -4,10 +4,15 @@
     "description": "Mute and scroll down during Youtube Ads",
     "version": "2.0",
     "manifest_version": 3,
+    "background": {
+        "service_worker": "background.js"
+    },
     "content_scripts": [
         {
             "matches": ["<all_urls>"],
             "js": ["script.js"]
         }
-    ]
+    ],
+    "permissions": ["debugger", "tabs"],
+    "action": {}
 }

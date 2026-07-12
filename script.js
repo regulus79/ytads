@@ -19,24 +19,15 @@ function onAdStart()
     setTimeout(scrollDown, 500);
     setTimeout(scrollDown, 750);
     setTimeout(scrollDown, 1000);
-    setTimeout(scrollDown, 1500);
-    setTimeout(scrollDown, 2000);
-    setTimeout(scrollDown, 3000);
-    setTimeout(scrollDown, 5000);
 }
 
-function onAdEnd()
+function onReadyToSkip()
 {
-    console.log("[YtAds] Ad ended.");
     setTimeout(scrollBack, 0);
     setTimeout(scrollBack, 250);
     setTimeout(scrollBack, 500);
     setTimeout(scrollBack, 750);
     setTimeout(scrollBack, 1000);
-    setTimeout(scrollBack, 1500);
-    setTimeout(scrollBack, 2000);
-    setTimeout(scrollBack, 3000);
-    setTimeout(scrollBack, 5000);
 }
 
 
@@ -58,8 +49,12 @@ window.onload = function()
             is_ad_playing = true;
             ad_button_names.forEach(element => {
                 if (document.getElementsByClassName(element).length>0 && document.getElementsByClassName(element)[0].offsetParent != null) {
-                    // Usually doesn't work due to not being isTrusted, but why not try anyway
-                    document.getElementsByClassName(element)[0].click();
+                    onReadyToSkip(); // Scroll back up
+                    var elem = document.getElementsByClassName(element)[0];
+                    var rect = elem.getBoundingClientRect();
+                    var centerX = rect.x + rect.width / 2;
+                    var centerY = rect.y + rect.height / 2;
+                    chrome.runtime.sendMessage({x: centerX, y: centerY});
                     console.log("[YtAds] Clicked Ad Skip Button:", element);
                 }
             });
@@ -68,7 +63,7 @@ window.onload = function()
         {
             if (is_ad_playing == true)
             {
-                onAdEnd();
+                console.log("[YtAds] Ad ended.");
             }
             is_ad_playing = false;
         }
