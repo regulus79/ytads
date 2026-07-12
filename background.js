@@ -6,7 +6,8 @@ chrome.runtime.onMessage.addListener(function(request, sender, sendResponse) {
 				type: "mousePressed",
 				x: request.x,
 				y: request.y,
-				button: "left"
+				button: "left",
+				clickCount: 1,
 			},
 			function(e) {
 				chrome.debugger.sendCommand({tabId: sender.tab.id}, "Input.dispatchMouseEvent",
@@ -14,7 +15,8 @@ chrome.runtime.onMessage.addListener(function(request, sender, sendResponse) {
 						type: "mouseReleased",
 						x: request.x,
 						y: request.y,
-						button: "left"
+						button: "left",
+						clickCount: 1,
 					},
 					function(e) {
 						chrome.debugger.detach({tabId: sender.tab.id}, function() {console.log("detached"); });

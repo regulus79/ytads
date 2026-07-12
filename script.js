@@ -21,13 +21,11 @@ function onAdStart()
     setTimeout(scrollDown, 1000);
 }
 
-function onReadyToSkip()
+function scrollBackSequence()
 {
     setTimeout(scrollBack, 0);
     setTimeout(scrollBack, 250);
     setTimeout(scrollBack, 500);
-    setTimeout(scrollBack, 750);
-    setTimeout(scrollBack, 1000);
 }
 
 
@@ -49,7 +47,7 @@ window.onload = function()
             is_ad_playing = true;
             ad_button_names.forEach(element => {
                 if (document.getElementsByClassName(element).length>0 && document.getElementsByClassName(element)[0].offsetParent != null) {
-                    onReadyToSkip(); // Scroll back up
+                    scrollBackSequence(); // Scroll up so that the skip button is in view
                     var elem = document.getElementsByClassName(element)[0];
                     var rect = elem.getBoundingClientRect();
                     var centerX = rect.x + rect.width / 2;
@@ -64,6 +62,7 @@ window.onload = function()
             if (is_ad_playing == true)
             {
                 console.log("[YtAds] Ad ended.");
+                scrollBackSequence(); // Scroll back up again, just in case this ad had no skip button and just ended
             }
             is_ad_playing = false;
         }
